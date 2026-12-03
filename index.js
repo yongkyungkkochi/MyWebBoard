@@ -4,6 +4,8 @@ require('dotenv').config();
 const express = require('express');
 //path 모듈
 const path = require('path');
+// crypto 모듈
+const crypto = require('crypto');
 
 //서버 생성
 const app = express();
@@ -17,6 +19,7 @@ app.get('/', (req,res) => {
 //뷰 엔진 설정
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+
 // 정적 파일 서비스 설정
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -24,6 +27,16 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json()); // application/json 파싱
 app.use(express.urlencoded({extended:true})); // application/x-www-form-urlencoded vktld
 
+//세션 결정
+const session = require('express-session');
+app.use( session({
+    secret: crypto.randomByte(32).toString('hex'),
+    resave: false,
+    saveUninitialized: true,
+    cookie: {
+        maxAge: 1000*60*60*24
+    }
+}))
 
 // 라우터 미들웨어 등록
 app.use('/users', require('./routes/useRoutes'));
