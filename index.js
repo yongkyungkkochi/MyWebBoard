@@ -30,17 +30,17 @@ app.use(express.urlencoded({extended:true})); // application/x-www-form-urlencod
 //세션 결정
 const session = require('express-session');
 app.use( session({
-    secret: crypto.randomByte(32).toString('hex'),
+    secret: crypto.randomBytes(32).toString('hex'),
     resave: false,
     saveUninitialized: true,
     cookie: {
         maxAge: 1000*60*60*24
     }
-}))
+}));
 
 // 라우터 미들웨어 등록
 app.use('/users', require('./routes/useRoutes'));
-
+app.use('/board', require('./routes/boardRoutes'));
 // 서버 실행
 app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server is running on port:${PORT}` );

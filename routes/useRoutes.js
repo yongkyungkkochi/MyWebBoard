@@ -75,8 +75,8 @@ router.route('/login')
 router.route('/info')
 .get((req,res) =>{
     //세션에서 인증 정보 열기
-    let userid = req.session.userid;
-    let name = req.session.name;
+    const userid = req.session.userid;
+    const name = req.session.name;
     if( !userid || !name) {
         return res.status(401).send('로그인이 필요합니다.');
     }
