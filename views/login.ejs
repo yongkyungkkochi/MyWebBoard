@@ -5,6 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>로그인</title>
 </head>
+<style>
+    body {  
+        background-color: #f5f5f5;
+    }
+
+    h1 {
+        text-align: center;
+        margin-top: 100px;
+    }
+
+    table {
+        margin: 20px auto;
+        padding: 20px;
+        background-color: white;
+        border: 1px solid #ddd;
+    }
+
+    td {
+        padding: 8px;
+    }
+    input[type="text"],
+    input[type="password"] {
+        width: 200px;
+        padding: 8px;
+        border: 1px solid #ccc;
+    }
+
+    input[type="submit"],
+    input[type="reset"],
+    input[type="button"] {
+        padding: 8px 12px;
+        border: none;
+        background-color: #444;
+        color: white;
+        cursor: pointer;
+    }
+
+    input[type="submit"]:hover,
+    input[type="reset"]:hover,
+    input[type="button"]:hover {
+        background-color: #666;
+    }
+</style>
 <body>
     <h1>로그인</h1>
     <form name="login" action="" method="post">
@@ -18,7 +61,7 @@
                 <td><input type="password" name="passwd" placeholder="암호 입력" required></td>
             </tr>
             <tr>
-                <td colspan="2"><input type="reset" value="초기화"> <input type="submit" value="로그인"></td>
+                <td colspan="2"><input type="reset" value="초기화"> <input type="submit" value="로그인"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <input type="button" value="회원가입" onclick="location.href='/users/reg'"> </td>
             </tr>
         </table>
     </form>
